@@ -1,15 +1,15 @@
-Architecture
-Registers
-8 registers in total (23)
-General purpose: A, B, C, D, E
-Instruction Pointer IP
-Stack Pointer: SP
-Address Register: AR
-Control Registers
-Write only
-Supervisor/user mode
-Interrupts enabled
-Memory management enabled
+# Architecture
+## Registers
+* 8 registers in total (23)
+* General purpose: A, B, C, D, E
+* Instruction Pointer IP
+* Stack Pointer: SP
+* Address Register: AR
+* Control Registers
+  * Write only
+  * Supervisor/user mode
+  * Interrupts enabled
+  * Memory management enabled
 Interrupt vector
 Flags
 Supervisor or User mode
@@ -17,162 +17,53 @@ Are interrupts enabled?
 Carry/Overflow flag
 Zero flag
 Sign flag
-Memory
+# Memory
 2^32 bytes total memory addressable
 2^16 bytes accessible simultaneously
 If MMU disabled, only 2^16 bytes available
 Page Table
 Vector Table
-Assembly Operations
+
+# Assembly Operations
 7bit opcodes
 9bit arguments
 Input 1, input 2, output registers
-ISA
+# ISA
 reg - 3bit value for which register to use
 
-Name
-OpCode
-Arguments
-Description
-NOP
-00
-ignored
+Name|OpCode|Arguments|Description
+-|-|-|-
+NOP|00||ignored
+ADD|01|reg a, reg b, reg out|out = a signed + b
+ADU|02||Unsigned +
+SUB|03|reg a, reg b, reg out|out = a - b
+SBU|04||Out = a Unsigned - b
+NEG|05||Signed negation
+AND|06|reg a, reg b, reg out|out = a & b
+BOR|07|reg a, reg b, reg out|out = a | b
+XOR|08|reg a, reg b, reg out|out = a ^ b
+LSH|09|reg a, reg b, reg out|out = a << b
+RSH|0A||>>
+NOT|0B||~
+MOV|0C|Reg, reg|Move reg -> reg
+MOV|0D|,reg|Move mem -> reg
+MOV|0E|reg,|Move reg -> mem
+MOV|0F||Move mem -> mem
+LDI|10|reg,data|Int -> reg
+LDI|11|reg,|Int -> mem
+CMP|12||compare
+CLL|13||call
+RET|14||return
+JMP|15|Cmp, adr|jump
+PSH|16||push
+POP|17||pop
+SWP|18||swap
+INT|19||interrupt
+SCl|1A||syscall
+SRT|1B||Sys return
 
 
-ADD
-01
-reg a, reg b, reg out
-out = a signed + b
-ADU
-02
-
-
-Unsigned +
-SUB
-03
-reg a, reg b, reg out
-out = a - b
-SBU
-04
-
-
-Out = a Unsigned - b
-NEG
-05
-
-
-Signed negation
-AND
-06
-reg a, reg b, reg out
-out = a & b
-BOR
-07
-reg a, reg b, reg out
-out = a | b
-XOR
-08
-reg a, reg b, reg out
-out = a ^ b
-LSH
-09
-reg a, reg b, reg out
-out = a << b
-RSH
-0A
-
-
->>
-NOT
-0B
-
-
-~
-MOV
-0C
-Reg, reg
-Move reg -> reg
-MOV
-0D
-,reg
-Move mem -> reg
-MOV
-0E
-reg,
-Move reg -> mem
-MOV
-0F
-
-
-Move mem -> mem
-LDI
-10
-reg,data
-Int -> reg
-LDI
-11
-reg,
-Int -> mem
-CMP
-12
-
-
-compare
-CLL
-13
-
-
-call
-RET
-14
-
-
-return
-JMP
-15
-Cmp, adr
-jump
-PSH
-16
-
-
-push
-POP
-17
-
-
-pop
-SWP
-18
-
-
-swap
-INT
-19
-
-
-interrupt
-SCl
-1A
-
-
-syscall
-SRT
-1B
-
-
-Sys return
-
-
-
-
-
-
-
-
-
-
-Implementation
+# Implementation
 Microcode
 16bit input (256kbit, 32k x 8 eeproms)
 7bit - opcode
