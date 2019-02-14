@@ -93,7 +93,7 @@ Microcode
 
 
 
-#Old stuff, some bits may not be accurate
+# Old stuff, some bits may not be accurate, not formatted
 
 Devices
 Input
