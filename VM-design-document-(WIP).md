@@ -93,31 +93,31 @@ Microcode
 
 
 
+#Old stuff, some bits may not be accurate
 
-<!--
-#Devices
-* Input
-* Interrupts enabled flag
-* Init data flag
-* Interrupt request flag
-* Data input - 16bit
-* Power
-* Ground
-* Output
-* Interrupt line
-* Interrupt ID - 8 bit
-* Data output - 16bit
-* API - Computer side
-* Function called based on interrupt line and ID
- 
-* API - Device side
-* Start - power connected
-* Init data flag high - send device ID, 48bit id, unique to the device type (i.e. all devices with that ID should be able to use the same device drivers)
-* Interrupt request flag - read data input, then process data provided
-* DMA
-* Data input used as address
-* Data output used as data
-* Interrupt 
+Devices
+Input
+Interrupts enabled flag
+Init data flag
+Interrupt request flag
+Data input - 16bit
+Power
+Ground
+Output
+Interrupt line
+Interrupt ID - 8 bit
+Data output - 16bit
+API - Computer side
+Function called based on interrupt line and ID
+
+API - Device side
+Start - power connected
+Init data flag high - send device ID, 48bit id, unique to the device type (i.e. all devices with that ID should be able to use the same device drivers)
+Interrupt request flag - read data input, then process data provided
+DMA
+Data input used as address
+Data output used as data
+Interrupt 
 
 Microcode Repetition?
 Attempt:  Requires registers - 
