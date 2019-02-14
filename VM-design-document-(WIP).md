@@ -1,6 +1,6 @@
 # Architecture
 ## Registers
-* 8 registers in total (23)
+* 8 registers in total
 * General purpose: A, B, C, D, E
 * Instruction Pointer IP
 * Stack Pointer: SP
@@ -10,26 +10,28 @@
   * Supervisor/user mode
   * Interrupts enabled
   * Memory management enabled
-Interrupt vector
-Flags
-Supervisor or User mode
-Are interrupts enabled?
-Carry/Overflow flag
-Zero flag
-Sign flag
+  * Interrupt vector
+  * Flags
+  * Supervisor or User mode
+  * Are interrupts enabled?
+  * Carry/Overflow flag
+  * Zero flag
+  * Sign flag
+
 # Memory
-2^32 bytes total memory addressable
-2^16 bytes accessible simultaneously
-If MMU disabled, only 2^16 bytes available
-Page Table
-Vector Table
+* 2^32 bytes total memory addressable
+* 2^16 bytes accessible simultaneously (pointer size = 16bits)
+* If MMU disabled, only 2^16 bytes available
+* Page Table
+* Vector Table
 
 # Assembly Operations
-7bit opcodes
-9bit arguments
-Input 1, input 2, output registers
+* 7bit opcodes
+* 9bit arguments
+* Input 1, input 2, output registers
+
 # ISA
-reg - 3bit value for which register to use
+* reg - 3bit value for which register to use
 
 Name|OpCode|Arguments|Description
 -|-|-|-
@@ -92,32 +94,32 @@ Microcode
 
 
 
-
-Devices
-Input
-Interrupts enabled flag
-Init data flag
-Interrupt request flag
-Data input - 16bit
-Power
-Ground
-Output
-Interrupt line
-Interrupt ID - 8 bit
-Data output - 16bit
-API - Computer side
-Function called based on interrupt line and ID
+<!--
+#Devices
+* Input
+* Interrupts enabled flag
+* Init data flag
+* Interrupt request flag
+* Data input - 16bit
+* Power
+* Ground
+* Output
+* Interrupt line
+* Interrupt ID - 8 bit
+* Data output - 16bit
+* API - Computer side
+* Function called based on interrupt line and ID
  
-API - Device side
-Start - power connected
-Init data flag high - send device ID, 48bit id, unique to the device type (i.e. all devices with that ID should be able to use the same device drivers)
-Interrupt request flag - read data input, then process data provided
-DMA
-Data input used as address
-Data output used as data
-Interrupt 
+* API - Device side
+* Start - power connected
+* Init data flag high - send device ID, 48bit id, unique to the device type (i.e. all devices with that ID should be able to use the same device drivers)
+* Interrupt request flag - read data input, then process data provided
+* DMA
+* Data input used as address
+* Data output used as data
+* Interrupt 
 
-Microcode Repetition
+Microcode Repetition?
 Attempt:  Requires registers - 
 Microcode start - 4bits - value to set phase counter to at start of next iteration
 Microcode end - 4bits - value of phase counter at end of iteration - next clock cycle will compare condition and continue or break
@@ -260,3 +262,4 @@ Software
 Block diagram
 Microcode instructions - h
 ow wide does the microcode need to be (32 bits?)
+-->
