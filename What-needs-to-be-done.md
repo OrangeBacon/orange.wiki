@@ -1,3 +1,10 @@
+# Short term
+* create schematic
+* re-code alu
+* add register system allowing register arguments to assembly instructions
+* add memory management unit, and a proper memory system
+
+# High Level
 * Finalise design of virtual machine
 * Create electrical schematic for the machine
 * Implement the vm, continuing with the current code in the repo
