@@ -18,7 +18,7 @@ operations:
 ```
 // comment
 opcode ADD(Reg, Reg, Reg) = 78 {
-    *: MI,GE,HE;  // assert the MI, GE, and HE signals when the phase counter is 0, opcode is 0A for all flags
+    *: MI,GE,HE;  // assert the MI, GE, and HE signals when the phase counter is 0, opcode is 78 for all flags
     *: HI,ME,ME,HM;
     *: ; // no operation
     overflow = 1: HR, JQ, LE;
@@ -27,7 +27,7 @@ opcode ADD(Reg, Reg, Reg) = 78 {
 
 ```
 
-Each operation has to have the same header so the next instruction can be loaded, regardless of what the previous instruction is.
+Each operation has to have the same header so the next instruction can be loaded, regardless of what the previous instruction is.  There can be a maximum of 128 instructions
 ```
 header {
     * : HE, TE, MT;
