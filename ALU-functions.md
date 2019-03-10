@@ -11,3 +11,6 @@
 1001: cyclic left shift
 1010: right shift
 ```
+
+Need to build a barrel shifter and a bitwise/addition unit.  
+All functions calculate all the time, then the alu input flags (4 bits) choose which one to output and ALU enable flag to latch the flags from the calculation and enable output to the bus
