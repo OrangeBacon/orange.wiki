@@ -132,7 +132,7 @@ Supervisor mode flag
 Interrupts and faults enabled flag
 Upper 4 bits of each instruction are unread.  This makes it easier (possible?) to find the correct size eeproms to hold the microcode.
 
-#Processes
+# Processes
 * 64 possible processes at one time
 * 64 kiB maximum memory per process
 * Default private memory pages
