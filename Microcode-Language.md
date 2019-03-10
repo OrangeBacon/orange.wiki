@@ -21,6 +21,17 @@ opcode ADD(Reg, Reg, Reg) = 78 {
     *: MI,GE,HE;  // assert the MI, GE, and HE signals when the phase counter is 0, opcode is 0A for all flags
     *: HI,ME,ME,HM;
     *: ; // no operation
+    overflow = 1: HR, JQ, LE;
+    overflow = 0: ;
 }
 
 ```
+
+Each operation has to have the same header so the next instruction can be loaded, regardless of what the previous instruction is.
+```
+header {
+    * : HE, TE, MT;
+}
+```
+
+If the total number of instruction lines in the header and an opcode is greater than 16, then it is an error as the phase counter will reset to 0 as it is only 4 bits.  (where an instruction line is * or both parts of a condition, as an example, the ADD opcode above is 4 instruction lines)
