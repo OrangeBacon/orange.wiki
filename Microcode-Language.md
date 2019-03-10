@@ -3,18 +3,17 @@ After the emulator is done, this will be the next required component, in order t
 The language will be used to program a memory used for combinatorial logic, so is just going to be a way of expressing something like a 16 input -> 100 output truth table.  The chances are that only one file is ever going to be written in this language, the one for this emulator, as the output will be useless anywhere else. That said, it still should be readable for debugging.
 
 # Sample pieces of code
-these are to help with how the language looks
 
-condition codes:
+Condition codes:
 ```
 *  // run always
 admin=0 // run when admin flag is 0
 admin = 1 // run when admin flag is 1
 ```
 If a flag is tested, both conditions (0,1) need to be tested or it will error.
-Only one condition can be tested at a time (how would i design multiple?)
+Only one condition can be tested at a time (How would multiple conditions be designed?  For two codes would 4 lines be needed?)
 
-operations:
+Operations:
 ```
 // comment
 opcode ADD(Reg, Reg, Reg) = 78 {
@@ -27,11 +26,11 @@ opcode ADD(Reg, Reg, Reg) = 78 {
 
 ```
 
-Each operation has to have the same header so the next instruction can be loaded, regardless of what the previous instruction is.  There can be a maximum of 128 instructions
+Each operation has to have the same header so the next instruction can be loaded, regardless of what the previous instruction is.  There can be a maximum of 128 instructions (2^7).
 ```
 header {
     * : HE, TE, MT;
 }
 ```
 
-If the total number of instruction lines in the header and an opcode is greater than 16, then it is an error as the phase counter will reset to 0 as it is only 4 bits.  (where an instruction line is * or both parts of a condition, as an example, the ADD opcode above is 4 instruction lines)
+If the total number of instruction lines in the header and an opcode is greater than 16, then it is an error as the phase counter will reset to 0 as it is only 4 bits.  An instruction line is either prefixed with * or all parts of a condition, as an example, the ADD opcode above is 4 instruction lines.
