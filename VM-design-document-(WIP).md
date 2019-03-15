@@ -34,35 +34,38 @@
 
 Name|OpCode|Arguments|Description
 -|-|-|-
-NOP|00||ignored
-ADD|01|reg a, reg b, reg out|out = a signed + b
-ADU|02||Unsigned +
-SUB|03|reg a, reg b, reg out|out = a - b
-SBU|04||Out = a Unsigned - b
-NEG|05||Signed negation
-AND|06|reg a, reg b, reg out|out = a & b
-BOR|07|reg a, reg b, reg out|out = a | b
-XOR|08|reg a, reg b, reg out|out = a ^ b
-LSH|09|reg a, reg b, reg out|out = a << b
-RSH|0A||>>
-NOT|0B||~
-MOV|0C|Reg, reg|Move reg -> reg
-MOV|0D|,reg|Move mem -> reg
-MOV|0E|reg,|Move reg -> mem
-MOV|0F||Move mem -> mem
-LDI|10|reg,data|Int -> reg
-LDI|11|reg,|Int -> mem
-CMP|12||compare
-CLL|13||call
-RET|14||return
-JMP|15|Cmp, adr|jump
-PSH|16||push
-POP|17||pop
-SWP|18||swap
-INT|19||interrupt
-SCl|1A||syscall
-SRT|1B||Sys return
-
+NOP|0||ignored
+ADD|1|reg a, reg b, reg out|out = a signed + b
+ADU|2||Unsigned +
+SUB|3|reg a, reg b, reg out|out = a - b
+SBU|4||Out = a Unsigned - b
+NEG|5||Signed negation
+AND|6|reg a, reg b, reg out|out = a & b
+BOR|7|reg a, reg b, reg out|out = a | b
+XOR|8|reg a, reg b, reg out|out = a ^ b
+LSH|9|reg a, reg b, reg out|out = a << b
+RSH|10||>>
+NOT|11||~
+MOV|13|Reg, reg|Move reg -> reg
+MOV|14|addr reg, reg|Move mem -> reg
+MOV|15|reg,addr reg|Move reg -> mem
+MOV|16|addr reg, addr reg|Move mem -> mem
+MOV|17|reg,reg|move8 high -> low
+MOV|18|reg,reg|move8 low -> high
+MOV|19|reg,reg|move8 low -> low
+MOV|20|reg,reg|move8 high -> high
+LDI|21|reg,data|Int -> reg
+LDI|22|reg,|Int -> mem
+CMP|23||compare
+CLL|24||call
+RET|25||return
+JMP|26|Cmp, adr|jump
+PSH|27||push
+POP|28||pop
+SWP|29||swap
+INT|30||interrupt
+SCl|31||syscall
+SRT|32||Sys return
 
 # Implementation
 Microcode
