@@ -4,24 +4,24 @@ The language will be used to program a memory used for combinatorial logic, so i
 
 # Sample pieces of code
 
-identifiers: sequence of any character not in "{}()=;,"
+identifiers: sequence of any character not in "{}()=;,#"
 
 Condition codes:
 ```
-*  // run always
-admin=0 // run when admin flag is 0
-admin = 1 // run when admin flag is 1
+*  # run always
+admin=0 # run when admin flag is 0
+admin = 1 # run when admin flag is 1
 ```
 If a flag is tested, both conditions (0,1) need to be tested or it will error.
 Only one condition can be tested at a time (How would multiple conditions be designed?  For two codes would 4 lines be needed?)
 
 Operations:
 ```
-// comment
+# comment
 opcode ADD(Reg, Reg, Reg) = 78 {
-    *: MI,GE,HE;  // assert the MI, GE, and HE signals when the phase counter is 0, opcode is 78 for all flags
+    *: MI,GE,HE;  # assert the MI, GE, and HE signals when the phase counter is 0, opcode is 78 for all flags
     *: HI,ME,ME,HM;
-    *: ; // no operation
+    *: ; # no operation
     overflow = 1: HR, JQ, LE;
     overflow = 0: ;
 }
