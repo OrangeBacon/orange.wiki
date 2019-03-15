@@ -34,7 +34,7 @@
 
 Name|OpCode|Arguments|Description
 -|-|-|-
-NOP|0||ignored
+NOP|0|n/a|ignored
 ADD|1|reg a, reg b, reg out|out = a signed + b
 ADU|2||Unsigned +
 SUB|3|reg a, reg b, reg out|out = a - b
@@ -44,27 +44,29 @@ AND|6|reg a, reg b, reg out|out = a & b
 BOR|7|reg a, reg b, reg out|out = a | b
 XOR|8|reg a, reg b, reg out|out = a ^ b
 LSH|9|reg a, reg b, reg out|out = a << b
-RSH|10||>>
-NOT|11||~
-MOV|13|Reg, reg|Move reg -> reg
-MOV|14|addr reg, reg|Move mem -> reg
-MOV|15|reg,addr reg|Move reg -> mem
-MOV|16|addr reg, addr reg|Move mem -> mem
-MOV|17|reg,reg|move8 high -> low
-MOV|18|reg,reg|move8 low -> high
-MOV|19|reg,reg|move8 low -> low
-MOV|20|reg,reg|move8 high -> high
-LDI|21|reg,data|Int -> reg
-LDI|22|reg,|Int -> mem
-CMP|23||compare
-CLL|24||call
-RET|25||return
-JMP|26|Cmp, adr|jump
-PSH|27||push
-POP|28||pop
-SWP|29||swap
-INT|30||interrupt
-SCl|31||syscall
+RSH|10|reg a, reg b, reg out|out = a >> b
+CLS|11|reg a, reg b, reg out|out = a cyclic<< b
+CRS|12|reg a, reg b, reg out|out = a cyclic>> b
+NOT|13|reg in, reg out|out = ~in
+MOV|14|Reg, reg|Move reg -> reg
+MOV|15|addr reg, reg|Move mem -> reg
+MOV|16|reg,addr reg|Move reg -> mem
+MOV|17|addr reg, addr reg|Move mem -> mem
+MOV|18|reg,reg|move8 high -> low
+MOV|19|reg,reg|move8 low -> high
+MOV|20|reg,reg|move8 low -> low
+MOV|21|reg,reg|move8 high -> high
+LDI|22|reg,data|Int -> reg
+LDI|23|addr reg,data|Int -> mem
+CMP|24||compare
+CLL|25||call
+RET|26||return
+JMP|27|Cmp, adr|jump
+PSH|28||push
+POP|29||pop
+SWP|30||swap
+INT|31||interrupt
+SCl|32||syscall
 SRT|32||Sys return
 
 # Implementation
