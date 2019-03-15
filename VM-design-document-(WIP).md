@@ -12,11 +12,10 @@
   * Memory management enabled
   * Interrupt vector
   * Flags
-  * Supervisor or User mode
-  * Are interrupts enabled?
-  * Carry/Overflow flag
-  * Zero flag
-  * Sign flag
+    * Supervisor or User mode
+    * Carry/Overflow flag
+    * Zero flag
+    * Sign flag
 
 # Memory
 * 2^32 bytes total memory addressable
