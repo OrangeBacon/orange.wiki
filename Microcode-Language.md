@@ -4,6 +4,8 @@ The language will be used to program a memory used for combinatorial logic, so i
 
 # Sample pieces of code
 
+identifiers: sequence of any character not in "{}()=;,"
+
 Condition codes:
 ```
 *  // run always
@@ -34,3 +36,16 @@ header {
 ```
 
 If the total number of instruction lines in the header and an opcode is greater than 16, then it is an error as the phase counter will reset to 0 as it is only 4 bits.  An instruction line is either prefixed with * or all parts of a condition, as an example, the ADD opcode above is 4 instruction lines.
+
+macros allows an identifier to expand to a series of bits to set.
+```
+macro TX <- BR {
+  HE,RE,HU
+}
+```
+
+bits assign names to each bit that can be set, that name can be used instead of the number in all code in the file.
+```
+bits {
+ 0: RE
+}
