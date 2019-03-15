@@ -42,10 +42,14 @@ macros allows an identifier to expand to a series of bits to set.
 macro TX <- BR {
   HE,RE,HU
 }
+opcode JMP(Reg) = 11 {
+  *: TX <- BR, RE;
+}
 ```
 
 bits assign names to each bit that can be set, that name can be used instead of the number in all code in the file.
 ```
 bits {
- 0: RE
+ 0: RE;
+ 11: TY;
 }
