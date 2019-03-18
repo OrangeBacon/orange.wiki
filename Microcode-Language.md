@@ -47,9 +47,18 @@ opcode JMP(Reg) = 11 {
 }
 ```
 
-bits assign names to each bit that can be set, that name can be used instead of the number in all code in the file.
+assign names to each bit that can be set, that name can be used instead of the number in all code in the file.
 ```
-bits {
+output {
  0: RE;
- 11: TY;
+ 9: TY;
+}
+```
+
+what the input is, phase clock size, opcode size, all others are 1 bit flags with size = 1 implicitly
+```
+input {
+  opcode: 7;
+  phase: 4;
+  overflow;
 }
