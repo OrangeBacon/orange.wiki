@@ -47,15 +47,15 @@ opcode JMP(Reg) = 11 {
 }
 ```
 
-assign names to each bit that can be set, that name can be used instead of the number in all code in the file.
+Assign names to each bit that can be set, that name can be used instead of the number in all code in the file.  Bracketed value is the number of output bits per microcode ROM, ceil(bit count / output width) binaries are created.
 ```
-output {
+output(8) {
  0: RE;
  9: TY;
 }
 ```
 
-what the input is, phase clock size, opcode size, all others are 1 bit flags with size = 1 implicitly
+What the input is, phase clock size, opcode size, all others are 1 bit flags with size = 1 implicitly
 ```
 input {
   opcode: 7;
