@@ -1,16 +1,16 @@
 ```
-0000: signed add
-0001: unsigned add
-0010: signed subtract
-0011: unsigned subtract
-0100: bitwise and
-0101: bitwise or
-0110: bitwise xor
-0111: bitwise not (1's compliment)
-1000: left shift
-1001: cyclic left shift
-1010: right shift
-1011: cyclic right shift
+add
+subtract
+negate (2's compliment)
+bitwise and
+bitwise or
+bitwise xor
+bitwise not (1's compliment)
+(logical/arithmetic) left shift
+cyclic left shift
+logical right shift
+arithmetic right shift
+cyclic right shift
 ```
 flag to work with 8bit values instead of 16 bit
 Need to build a barrel shifter and a bitwise/addition unit.  
