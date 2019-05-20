@@ -1,5 +1,54 @@
-# ISA
 2^7 opcodes possible (128)
+
+addressing modes:
+* direct: $ABCD  (address ABCD)
+* immediate: #AB or #ABCD  (byte AB or word ABCD)
+* indexed: $ABCD+%reg
+* indexint: $ABCD+#ABCD
+See how I get on with the number of opcodes avaliable for more/less modes
+
+## General (1)
+```
+no op
+```
+TODO: interrupts, syscalls
+
+## Jump (13)
+```
+call
+return
+jump
+jump carry
+jump not carry
+jump zero
+jump not zero
+jump sign
+jump not sign
+jump compare
+jump not compare
+jump overflow
+jump not overflow
+```
+
+## Data (13)
+```
+copy (reg -> reg)
+copy (mem -> reg)
+copy (reg -> mem)
+copy (mem -> mem)
+copy (high8 -> low8)
+copy (low8 -> high8)
+copy (low8 -> low8)
+copy (high8 -> high8)
+
+load intermediate to reg
+load intermediate to mem
+
+push
+pop
+swap register values
+```
+todo: index based addressing
 
 ## ALU operations (24)
 ```
@@ -35,3 +84,9 @@ set 8bit
 ```
 * implemented by using lookup table in sram
 * todo: multiply, divide, remainder
+
+## Memory management
+TODO
+
+## Device
+TODO
