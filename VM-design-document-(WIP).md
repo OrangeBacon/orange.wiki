@@ -37,46 +37,6 @@ example sram (https://www.mouser.co.uk/ProductDetail/ISSI/IS61WV5128FBLL-10TLI?q
 * 9bit arguments
 * Input 1, input 2, output registers
 
-# ISA
-* reg - 3bit value for which register to use
-
-Name|OpCode|Arguments|Description
--|-|-|-
-NOP|0|n/a|ignored
-ADD|1|reg a, reg b, reg out|out = a signed+ b
-ADU|2|reg a, reg b, reg out|out = a unsigned+ b
-SUB|3|reg a, reg b, reg out|out = a signed- b
-SBU|4|reg a, reg b, reg out|out = a unsigned- b
-NEG|5|reg a, reg out|out = -a
-AND|6|reg a, reg b, reg out|out = a & b
-BOR|7|reg a, reg b, reg out|out = a | b
-XOR|8|reg a, reg b, reg out|out = a ^ b
-LSH|9|reg a, reg b, reg out|out = a << b
-RSH|10|reg a, reg b, reg out|out = a >> b
-CLS|11|reg a, reg b, reg out|out = a cyclic<< b
-CRS|12|reg a, reg b, reg out|out = a cyclic>> b
-NOT|13|reg in, reg out|out = ~in
-MOV|14|reg, reg|Move reg -> reg
-MOV|15|addr reg, reg|Move mem -> reg
-MOV|16|reg, addr reg|Move reg -> mem
-MOV|17|addr reg, addr reg|Move mem -> mem
-MOV|18|reg, reg|move8 high -> low
-MOV|19|reg, reg|move8 low -> high
-MOV|20|reg, reg|move8 low -> low
-MOV|21|reg, reg|move8 high -> high
-LDI|22|reg, data|Int -> reg
-LDI|23|addr reg, data|Int -> mem
-CMP|24||compare
-CLL|25||call
-RET|26|n/a|return (jump to stack top)
-JMP|27|Cmp, adr|jump
-PSH|28|reg|push reg -> stack
-POP|29|reg|pop stack top -> reg
-SWP|30|reg, reg|swap
-INT|31||interrupt
-SCl|32||syscall
-SRT|32||Sys return
-
 # Implementation
 Microcode
 * 15bit input (256kbit, 32k x 8 eeproms)
