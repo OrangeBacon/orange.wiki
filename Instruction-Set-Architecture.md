@@ -1,3 +1,7 @@
+# ISA
+2^7 opcodes possible (128)
+
+## ALU operations (24)
 ```
 add
 add with carry
@@ -29,5 +33,5 @@ set 8bit  # use 8 bit math, not 16 bit
 compliment 8bit
 set 8bit 
 ```
-implemented by using lookup table in sram
-todo: multiply, divide, remainder
+* implemented by using lookup table in sram
+* todo: multiply, divide, remainder
