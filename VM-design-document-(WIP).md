@@ -1,4 +1,12 @@
 # Architecture
+## Microcode
+Address size: 19bit? (=512K addresses)
+Inputs:
+* 7 bit opcode
+* 4 bit phase
+* 8 flags!
+example sram (https://www.mouser.co.uk/ProductDetail/ISSI/IS61WV5128FBLL-10TLI?qs=sGAEpiMZZMt9mBA6nIyysEoYT2yNx9EvRbm4R5Seb%2Fo%3D)
+
 ## Registers
 * 8 registers in total
 * General purpose: A, B, C, D, E
@@ -6,16 +14,15 @@
 * Stack Pointer: SP
 * Address Register: AR
 * Control Registers
-  * Write only
-  * Supervisor/user mode
-  * Interrupts enabled
-  * Memory management enabled
   * Interrupt vector
-  * Flags
-    * Supervisor or User mode
-    * Carry/Overflow flag
-    * Zero flag
-    * Sign flag
+* Flags
+  * Supervisor or User mode
+  * Carry flag
+  * Overflow flag
+  * Zero flag
+  * Sign flag
+  * Interupts enabled
+  * Memory management enabled
 
 # Memory
 * 2^32 bytes total memory addressable
@@ -148,11 +155,11 @@ Upper 4 bits of each instruction are unread.  This makes it easier (possible?) t
 * Process 0's last page is accessible from every process for a shared stack, etc.  This page is only writable by shared stack push/pop instructions but can be read like a normal, readonly page.  This page should always be the last page in any process so interrupt returns from handlers defined in the process can return.
 * A process can call functions defined in a table in the page used by the shared stack in order to call into the kernel - eg write to disk.
 
-#Transfer Page
+# Transfer Page
 This is a page that each process can swap in, it is unique for each process though.  It can be accessed by the kernel to transfer larger sections of data than could fit on the shared stack - useful for writing files to disk.
 IDK?
 
-#Memory management
+# Memory management
 * 2kiB pages
 * 32 pages per process
 * 0th page for the process is process information and used for storing processor context - if processor context switches, register content is stored and read from here.
