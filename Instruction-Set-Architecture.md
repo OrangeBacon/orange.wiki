@@ -8,7 +8,6 @@ addressing modes:
 * direct: $ABCD  (address ABCD)
 * immediate: #AB or #ABCD  (byte AB or word ABCD)
 * indexed: $ABCD+%reg
-* indexint: $ABCD+#ABCD
 See how I get on with the number of opcodes avaliable for more/less modes
 
 ## General (1)
