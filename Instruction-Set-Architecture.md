@@ -1,5 +1,5 @@
 2^7 opcodes possible (128)
-
+Current total = 51
 addressing modes:
 * direct: $ABCD  (address ABCD)
 * immediate: #AB or #ABCD  (byte AB or word ABCD)
