@@ -1,8 +1,8 @@
 2^7 opcodes possible (128)
 
-Current total = 51
+Current total = 54
 
-remaining = 77
+remaining = 74
 
 Argument types
 * address: $ABCD  (address ABCD)/6
@@ -37,7 +37,7 @@ jump overflow
 jump not overflow
 ```
 
-## Data (13)
+## Data (16)
 ```
 copy (reg -> reg)
 copy (mem -> reg)
@@ -48,11 +48,14 @@ copy (low8 -> high8)
 copy (low8 -> low8)
 copy (high8 -> high8)
 
-load intermediate to reg
-load intermediate to mem
+load intermediate %reg, #ABCD
+load intermediate $ABCD, #AB
 
-push
-pop
+push %reg
+push #ABCD
+push $ABCD
+pop %reg
+pop $ABCD
 swap register values
 ```
 todo: index based addressing
