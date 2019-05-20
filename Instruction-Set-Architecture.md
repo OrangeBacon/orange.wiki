@@ -4,10 +4,14 @@ Current total = 51
 
 remaining = 77
 
-addressing modes:
-* direct: $ABCD  (address ABCD)
-* immediate: #AB or #ABCD  (byte AB or word ABCD)
-* indexed: $ABCD+%reg
+Argument types
+* address: $ABCD  (address ABCD)/6
+* intermediate: #ABCD  (word ABCD)/6
+* short intermediate: #AB (byte AB)/3
+* register: %reg (register id reg)/3
+* comparison: >,=,>=,<,<>,<=,true,false (comparison id)/3
+* indexed: $ABCD+%reg (address add offset)/9
+
 See how I get on with the number of opcodes avaliable for more/less modes
 
 ## General (1)
@@ -86,7 +90,7 @@ compliment 8bit
 set 8bit 
 ```
 * implemented by using lookup table in sram
-* todo: multiply, divide, remainder
+* todo: multiply, divide, remainder, bitops
 
 ## Memory management
 TODO
