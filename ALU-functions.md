@@ -1,5 +1,4 @@
 ```
-16bit operations:
 add
 add with carry
 subtract
@@ -26,7 +25,9 @@ clear carry
 compliment carry
 set carry
 
-set high ignore  # ignore high 8 bits of result
-compliment high ignore
-set high ignore 
+set 8bit  # use 8 bit math, not 16 bit
+compliment 8bit
+set 8bit 
 ```
+implemented by using lookup table in sram
+todo: multiply, divide, remainder
