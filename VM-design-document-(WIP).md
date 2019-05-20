@@ -15,7 +15,7 @@ example sram (https://www.mouser.co.uk/ProductDetail/ISSI/IS61WV5128FBLL-10TLI?q
 * Address Register: AR
 * Control Registers
   * Interrupt vector
-* Flags
+* Flags (8)
   * Supervisor or User mode
   * Carry flag
   * Overflow flag
@@ -23,6 +23,7 @@ example sram (https://www.mouser.co.uk/ProductDetail/ISSI/IS61WV5128FBLL-10TLI?q
   * Sign flag
   * Interupts enabled
   * Memory management enabled
+  * Compare
 
 # Memory
 * 2^32 bytes total memory addressable
