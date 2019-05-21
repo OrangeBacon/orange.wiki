@@ -5,7 +5,6 @@ Inputs:
 * 7 bit opcode
 * 4 bit phase
 * 8 flags!
-example sram (https://www.mouser.co.uk/ProductDetail/ISSI/IS61WV5128FBLL-10TLI?qs=sGAEpiMZZMt9mBA6nIyysEoYT2yNx9EvRbm4R5Seb%2Fo%3D)
 
 ## Registers
 * 8 registers in total
