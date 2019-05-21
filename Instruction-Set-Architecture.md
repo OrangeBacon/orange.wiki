@@ -1,8 +1,8 @@
 2^7 opcodes possible (128)
 
-Current total = 58
+Current total = 68
 
-Remaining = 70
+Remaining = 60
 
 Argument types:
 * register: %reg (register id reg)/3
@@ -27,26 +27,37 @@ no op
 ```
 TODO: interrupts, syscalls
 
-## Jump (16)
+## Jump (26)
 ```
 call %reg
 return
 
-jump %reg
+jump $%reg
 short jump $/9
 offset jump %base+%offset
 index jump %base+%offset*%size
 
-jump carry %reg
-jump not carry %reg
-jump zero %reg
-jump not zero %reg
-jump sign %reg
-jump not sign %reg
-jump compare %reg
-jump not compare %reg
-jump overflow %reg
-jump not overflow %reg
+jump carry $%reg
+jump not carry $%reg
+jump zero $%reg
+jump not zero $%reg
+jump sign $%reg
+jump not sign $%reg
+jump compare $%reg
+jump not compare $%reg
+jump overflow $%reg
+jump not overflow $%reg
+
+short jump carry $/9
+short jump not carry $/9
+short jump zero $/9
+short jump not zero $/9
+short jump sign $/9
+short jump not sign $/9
+short jump compare $/9
+short jump not compare $/9
+short jump overflow $/9
+short jump not overflow $/9
 ```
 
 ## Data (16)
