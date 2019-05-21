@@ -118,7 +118,7 @@ compliment 8bit
 set 8bit 
 ```
 * implemented by using lookup table in sram
-* todo: multiply, divide, remainder, bitops, 8bit sign extend, set 0, set 0xFFFF, to bcd, from bcd (for string conversion)
+* todo: multiply, divide, remainder, bitops, 8bit sign extend, set 0, set 0xFFFF, to bcd, from bcd, bcd byte length (for string conversion)
 
 ## Memory management
 TODO
