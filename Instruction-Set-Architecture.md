@@ -2,7 +2,7 @@
 
 Current total = 58
 
-remaining = 70
+Remaining = 70
 
 Argument types:
 * register: %reg (register id reg)/3
@@ -31,10 +31,12 @@ TODO: interrupts, syscalls
 ```
 call %reg
 return
+
 jump %reg
 short jump $/9
 offset jump %base+%offset
 index jump %base+%offset*%size
+
 jump carry %reg
 jump not carry %reg
 jump zero %reg
@@ -58,6 +60,8 @@ copy (low8 -> high8) %source %dest
 copy (low8 -> low8) %source %dest
 copy (high8 -> high8) %source %dest
 
+swap register values  %reg %reg
+
 load intermediate %reg, #/6
 load intermediate $%addr, #/6
 
@@ -66,7 +70,6 @@ push #/6
 push $%addr
 pop %reg
 pop $%addr
-swap register values  %reg %reg
 ```
 todo: index based addressing
 
@@ -104,7 +107,7 @@ compliment 8bit
 set 8bit 
 ```
 * implemented by using lookup table in sram
-* todo: multiply, divide, remainder, bitops
+* todo: multiply, divide, remainder, bitops, 8bit sign extend, set 0, set 0xFFFF
 
 ## Memory management
 TODO
