@@ -1,15 +1,16 @@
 2^7 opcodes possible (128)
 
-Current total = 54
+Current total = 58
 
-remaining = 74
+remaining = 70
 
 Argument types:
 * register: %reg (register id reg)/3
-* intermediate: #number /3 or /6
-* address: $number /3 or /6
+* intermediate: #number /3 or /6 or /9
+* address: $number /3 or /6 or /9
 * address: $%reg (address is in register reg)/3
-* indexed address: %base+%offset /6
+* offset address: %base+%offset /6
+* index address: %base+%offset*%size /9
 * comparison: >,=,>=,<,<>,<=,true,false (comparison id)/3
 
 Numbers:
@@ -26,11 +27,14 @@ no op
 ```
 TODO: interrupts, syscalls
 
-## Jump (13)
+## Jump (16)
 ```
 call %reg
 return
 jump %reg
+short jump $/9
+offset jump %base+%offset
+index jump %base+%offset*%size
 jump carry %reg
 jump not carry %reg
 jump zero %reg
@@ -68,27 +72,28 @@ todo: index based addressing
 
 ## ALU operations (24)
 ```
-add
-add with carry
-subtract
-subtraction with borrow
-negate
+add %a %b %dest
+add with carry %a %b %dest
+subtract %a %b %dest
+subtraction with borrow %a %b %dest
+negate %a %dest
 
-rotate left
-rotate right
-shift left
-shift right
-arithmetic right shift
+rotate left %a %b %dest
+rotate right %a %b %dest
+shift left %a %b %dest
+shift right %a %b %dest
+arithmetic right shift %a %b %dest
 
-logical and
-logical or
-logical xor
-logical nor
-logical not
+logical and %a %b %dest
+logical or %a %b %dest
+logical xor %a %b %dest
+logical nor %a %b %dest
+logical not %a %dest
 
-compare
-decrement
-increment
+compare %a %b
+compare %a %b %dest
+decrement %a
+increment %a
 
 clear carry
 compliment carry
