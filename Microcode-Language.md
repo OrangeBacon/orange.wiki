@@ -4,7 +4,7 @@ The language will be used to program a memory used for combinatorial logic, so i
 
 # Sample pieces of code
 
-identifiers: sequence of any character not in "{}()=;,#"
+identifiers: sequence of any printable character not in `{}()=;,#`
 
 Condition codes:
 ```
@@ -28,11 +28,10 @@ opcode ADD(Reg, Reg, Reg) = 78 {
 
 ```
 
-Each operation has to have the same header so the next instruction can be loaded, regardless of what the previous instruction is.  There can be a maximum of 128 instructions (2^7).
+Each operation has to have the same header so the next instruction can be loaded, regardless of what the previous instruction is or the condition codes.
 ```
-header {
-    * : HE, TE, MT;
-}
+header =
+  HE, TE, MT;
 ```
 
 If the total number of instruction lines in the header and an opcode is greater than 16, then it is an error as the phase counter will reset to 0 as it is only 4 bits.  An instruction line is either prefixed with * or all parts of a condition, as an example, the ADD opcode above is 4 instruction lines.
@@ -55,7 +54,7 @@ output(8) {
 }
 ```
 
-What the input is, phase clock size, opcode size, all others are 1 bit flags with size = 1 implicitly
+What the input is, phase clock size, opcode size, all others are 1 bit flags with size = 1 implicitly.  opcode and phase are required.
 ```
 input {
   opcode: 7;
