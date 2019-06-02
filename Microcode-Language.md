@@ -26,10 +26,10 @@ opcode 78 ADD(Reg, Reg, Reg) {
 
 ```
 
-Each operation has to have the same header so the next instruction can be loaded, regardless of what the previous instruction is or the condition codes.
+Each operation has to have the same header so the next instruction can be loaded, regardless of what the previous instruction was or what the condition codes are.
 ```
 header {
-  HE, TE, MT
+  HE, TE, MT # any condition codes here are an error (other than `*:`)
 }
 ```
 
