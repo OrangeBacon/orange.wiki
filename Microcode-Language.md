@@ -2,8 +2,6 @@
 After the emulator is done, this will be the next required component, in order to tell it how each assembly instruction works.
 The language will be used to program a memory used for combinatorial logic, so is just going to be a way of expressing something like a 16 input -> 100 output truth table.  The chances are that only one file is ever going to be written in this language, the one for this emulator, as the output will be useless anywhere else. That said, it still should be readable for debugging.
 
-# Sample pieces of code
-
 identifiers: sequence of any printable character not in `{}()=;,#`
 
 Condition codes:
@@ -19,9 +17,9 @@ Operations:
 ```
 # create opcode for value 0x78, depends on three registers
 opcode 78 ADD(Reg, Reg, Reg) {
-    *: MI,GE,HE;  # assert the MI, GE, and HE signals when the phase counter is 0, opcode is 78 for all flags
-    *: HI,ME,ME,HM;
-    *: ; # no operation
+    MI,GE,HE;  # assert the MI, GE, and HE signals when the phase counter is 0, opcode is 78 for all flags
+    HI,ME,ME,HM;
+    *: ; # explicit no operation, `*:` reqired as repeated `;` ignored
     overflow = 1: HR, JQ, LE;
     overflow = 0: ;
 }
@@ -70,4 +68,5 @@ header =
   HE, GT, BA;
 opcode 11 JMP(Reg) = *: TX <- BR, RE;
 ```
-TODO: type definitions, type values, possibly re-work opcode dependancies
+
+TODO: type definitions, type values, possibly re-work opcode dependancies, should non-mnemonic names of opcodes be included in the definition?
