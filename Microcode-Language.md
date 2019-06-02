@@ -41,7 +41,7 @@ macro TX <- BR {
   HE,RE,HU
 }
 opcode 11 JMP(Reg) {
-  *: TX <- BR, RE;
+  TX <- BR, RE;
 }
 ```
 
@@ -66,7 +66,7 @@ Brackets: for multi-statement sections of code.  If only one statement is requir
 ```
 header =
   HE, GT, BA;
-opcode 11 JMP(Reg) = *: TX <- BR, RE;
+opcode 11 JMP(Reg) = TX <- BR, RE;
 ```
 
 TODO: type definitions, type values, possibly re-work opcode dependancies, should non-mnemonic names of opcodes be included in the definition?
