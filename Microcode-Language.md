@@ -9,7 +9,7 @@ identifiers: sequence of any printable character not in `{}()=;,#`
 Condition codes:
 ```
 *  # run always
-admin=0 # run when admin flag is 0
+admin = 0 # run when admin flag is 0
 admin = 1 # run when admin flag is 1
 ```
 If a flag is tested, both conditions (0,1) need to be tested or it will error.
@@ -17,8 +17,8 @@ Only one condition can be tested at a time (How would multiple conditions be des
 
 Operations:
 ```
-# comment
-opcode ADD(Reg, Reg, Reg) = 78 {
+# create opcode for value 0x78, depends on three registers
+opcode 78 ADD(Reg, Reg, Reg) {
     *: MI,GE,HE;  # assert the MI, GE, and HE signals when the phase counter is 0, opcode is 78 for all flags
     *: HI,ME,ME,HM;
     *: ; # no operation
@@ -30,8 +30,9 @@ opcode ADD(Reg, Reg, Reg) = 78 {
 
 Each operation has to have the same header so the next instruction can be loaded, regardless of what the previous instruction is or the condition codes.
 ```
-header =
-  HE, TE, MT;
+header {
+  HE, TE, MT
+}
 ```
 
 If the total number of instruction lines in the header and an opcode is greater than 16, then it is an error as the phase counter will reset to 0 as it is only 4 bits.  An instruction line is either prefixed with * or all parts of a condition, as an example, the ADD opcode above is 4 instruction lines.
@@ -41,7 +42,7 @@ macros allows an identifier to expand to a series of bits to set.
 macro TX <- BR {
   HE,RE,HU
 }
-opcode JMP(Reg) = 11 {
+opcode 11 JMP(Reg) {
   *: TX <- BR, RE;
 }
 ```
@@ -61,3 +62,12 @@ input {
   phase: 4;
   overflow;
 }
+```
+
+Brackets: for multi-statement sections of code.  If only one statement is required an equals sign can be used with a required semi-colon.  In bracketed blocks, the last semi-colon before `}` is optional.
+```
+header =
+  HE, GT, BA;
+opcode 11 JMP(Reg) = *: TX <- BR, RE;
+```
+TODO: type definitions, type values, possibly re-work opcode dependancies
