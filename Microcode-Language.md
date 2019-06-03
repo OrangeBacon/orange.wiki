@@ -2,7 +2,7 @@
 After the emulator is done, this will be the next required component, in order to tell it how each assembly instruction works.
 The language will be used to program a memory used for combinatorial logic, so is just going to be a way of expressing something like a 16 input -> 100 output truth table.  The chances are that only one file is ever going to be written in this language, the one for this emulator, as the output will be useless anywhere else. That said, it still should be readable for debugging.
 
-identifiers: sequence of any printable character not in `{}()=;,#`
+identifiers: sequence of any printable character not in `{}()=;,#` that does not start with `[0-9]`
 
 Condition codes:
 ```
