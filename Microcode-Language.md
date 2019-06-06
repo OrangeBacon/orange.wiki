@@ -56,7 +56,7 @@ output(8) {
 What the input is, phase clock size, opcode size, all others are 1 bit flags with size = 1 implicitly.  opcode and phase are required.
 ```
 input {
-  opcode: 7;
+  opsize: 7;
   phase: 4;
   overflow;
 }
