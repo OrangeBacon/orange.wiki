@@ -69,4 +69,10 @@ header =
 opcode 11 JMP(Reg) = TX <- BR, RE;
 ```
 
+imports: no circular imports allowed
+```
+import alu; # finds alu.uasm relative to the cwd and imports it
+import alu/addition.microcode; # uses .microcode, not .uasm, folder support
+```
+
 TODO: type definitions, type values, possibly re-work opcode dependancies, should non-mnemonic names of opcodes be included in the definition?
