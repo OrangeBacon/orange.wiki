@@ -12,19 +12,26 @@ statement -> header;
 statement -> output;
 statement -> input;
 
-opcode -> opcodelong | opcodeshort
-header -> headerlong | headershort
-output -> outputlong | outputshort
-input  -> inputlong  | inputshort
+opcode -> opcodelong | opcodeshort;
+header -> headerlong | headershort;
+output -> outputlong | outputshort;
+input  -> inputlong  | inputshort;
 
-identifier -> [^0-9(){};:*,= \t\n\r#][^(){};:*,= \t\n\r#]:*
+headerlong -> "header" "{" bits "}";
+headershort -> "header" "=" bits ";";
 
-number -> decimal | hex
-decimal -> [0-9]:*
-hex -> "0x" [0-9a-fA-F]:*
+conditions -> condition ("," condition):*;
+condition -> identifier | identifier "=" number;
+bits -> identifier ("," identifier):*;
 
-_ -> " " | "\t" | "\n" | "\r" | comment
-comment -> "#" .:* "\n"
+identifier -> [^ 0-9(){};:*,=\t\n\r#][^(){};:*,= \t\n\r#]:*;
+
+number -> decimal | hex;
+decimal -> [0-9]:+;
+hex -> "0x" [0-9a-fA-F]:+;
+
+_ -> " " | "\t" | "\n" | "\r" | comment;  # whitespace allowed between any two tokens
+comment -> "#" .:* "\n";
 ```
 
 # Code Snippets
