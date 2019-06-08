@@ -17,9 +17,14 @@ header -> headerlong | headershort
 output -> outputlong | outputshort
 input  -> inputlong  | inputshort
 
+identifier -> [^0-9(){};:*,= \t\n\r#][^(){};:*,= \t\n\r#]:*
+
 number -> decimal | hex
 decimal -> [0-9]:*
 hex -> "0x" [0-9a-fA-F]:*
+
+_ -> " " | "\t" | "\n" | "\r" | comment
+comment -> "#" .:* "\n"
 ```
 
 # Code Snippets
