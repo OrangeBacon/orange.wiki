@@ -15,7 +15,11 @@ statement -> input;
 opcode -> opcodelong | opcodeshort
 header -> headerlong | headershort
 output -> outputlong | outputshort
-input ->  inputlong  | inputshort
+input  -> inputlong  | inputshort
+
+number -> decimal | hex
+decimal -> [0-9]:*
+hex -> "0x" [0-9a-fA-F]:*
 ```
 
 # Code Snippets
