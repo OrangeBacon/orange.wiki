@@ -17,17 +17,17 @@ header -> headerlong | headershort;
 output -> outputlong | outputshort;
 input  -> inputlong  | inputshort;
 
-opcodelong -> opcodeheader "{" line (";":* line) "}"
+opcodelong -> opcodeheader "{" line (";":+ line):* ";":* "}"
 opcodeshort -> opcodeheader "=" line ";"
 opcodeheader -> "opcode" number identifier "(" identifier ("," identifier):* ")"
 
 headerlong -> "header" "{" bits "}";
 headershort -> "header" "=" bits ";";
 
-outputlong -> "output" "(" number ")" "{" (number ":" identifier ";":* ):* "}";
+outputlong -> "output" "(" number ")" "{" number ":" idenitifier (";":+ number ":" identifier):* ";":* "}";
 outputshort -> "output" "(" number ")" "=" number ":" identifier ";";
 
-inputlong -> "input" "{" (identifier ":" number ";":* ):* "}";
+inputlong -> "input" "{" ideintifer ":" number (";":+ identifier ":" number ";":* ):* ";":* "}";
 inputshort -> "input" "=" identifier ":" number ";";
 
 line -> (conditions ":"):? bits:?
