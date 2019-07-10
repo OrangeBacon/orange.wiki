@@ -36,12 +36,15 @@ Inputs:
 * 9bit arguments
 * Input 1, input 2, output registers
 
-# Implementation
-Microcode
-* 15bit input (256kbit, 32k x 8 eeproms)
-* 7bit - opcode
-* 4bit - phase
-* 4bit flags
+# ALU
+## lookup table - imul/umul/idiv
+* 8bit a
+* 8bit b
+* 1bit 8mode
+* 2bit function
+* 16bit out
+* 4bit flags out
+## 
 
 # Devices
 ## Input
