@@ -92,6 +92,12 @@ subtract %a %b %dest
 subtraction with borrow %a %b %dest
 negate %a %dest
 
+# multiplicationand division work on lower 8 bits only
+# full 16 bit output exept on 8 bit mode
+imul %a %b %dest
+umul %a %b %dest
+idiv %a %b %dest
+
 rotate left %a %b %dest
 rotate right %a %b %dest
 shift left %a %b %dest
@@ -113,8 +119,7 @@ clear carry
 compliment carry
 set carry
 
-set 8bit  # use 8 bit math, not 16 bit
-compliment 8bit
+clear 8bit  # use 8 bit math, not 16 bit
 set 8bit 
 ```
 * implemented by using lookup table in sram
