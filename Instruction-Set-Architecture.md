@@ -92,14 +92,10 @@ subtract %a %b %dest
 subtraction with borrow %a %b %dest
 negate %a %dest
 
-# multiplicationand division work on lower 8 bits only
-# full 16 bit output exept on 8 bit mode
-imul %a %b %dest
-umul %a %b %dest
-idiv %a %b %dest
-
-rotate left %a %b %dest
-rotate right %a %b %dest
+rotate left %a %dest
+rotate right %a %dest
+rotate carry left %a %dest
+rotate carry right %a %dest
 shift left %a %b %dest
 shift right %a %b %dest
 arithmetic right shift %a %b %dest
