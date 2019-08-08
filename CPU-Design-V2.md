@@ -1,5 +1,5 @@
 # Description
-16 bit fully microcoded CPU with support for user and supervisor modes.
+16 bit fully microcoded CPU with support for user and supervisor modes.  No pipeline is planned.
 
 # Instructions and Microcode
 * 16 bit fixed length instructions.
@@ -25,9 +25,27 @@
   * Contains 2 sections.
   * Section 1 contains the information about each thread, i.e. its memory map for the purposes of address lookup.  The page id found in section 1 can be used as an address in section 2 to get the page's information.
   * Section 2 contains the list of all pages that exist at the moment and which threads have permission to map that page.  It also contains information about where the data is physically located, i.e. where in RAM or which device it belongs to.
+* This might be implemented later, not in the first version, due to it being complicated to implement.
 
 # Registers
 * There will be 8 registers, although more can be added if there is the instruction space for accessing them.
 * They will all be general purpose, can be used for all instructions as source and destination.
 * Each thread gets its own set of registers, implemented as each register being a SRAM with the current thread ID as its address.  This should make context switches very fast and only take one instruction as register values will not need to be saved.
 * Register names: IP (Instruction Pointer), SP (Stack Pointer), AR (Address Register), A, B, C, D, E.
+
+# Flags
+* Flag names: SM (Supervisor/User Mode), IE (Interrupts Enabled), ME (Memory management Enabled), CP (Comparison Pass)
+* There will be several flags used by the microcode, although only one can be read at any given time.
+* They will be in a control register and the microcode can select a flag ID to be output which will be used as an input to the microcode.  E.G. to check supervisor mode microcode will output the ID of the relevant flag and the update flag signal, and then next clock cycle the supervisor mode flag will be available.
+
+# Supervisor and User Mode
+* Some instructions will only be able to run in supervisor mode, they will error in user mode.
+* The CPU will start in supervisor mode.
+* It will switch to supervisor mode when an interrupt is triggered.
+* Supervisor mode can make the switch back to user mode at the end of an interrupt.
+
+# Interrupts
+* Disabled by default, change interrupts enabled flag to true to enable.
+* There is one interrupt vector per interrupt line, they are addresses in thread 0.
+* There will be 4 interrupt lines, the first one is for software triggered interrupts, the other 3 are for hardware interrupts.
+* When an interrupt is triggered, the CPU will automatically context switch and jump to that address.  The last page will remain mapped from the process that the CPU was running, so if the interrupt was triggered by that process, the page can contain data as arguments for the interrupt, e.g. when running syscalls.
