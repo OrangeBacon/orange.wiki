@@ -63,3 +63,9 @@
 * Has carry and overflow flags separate from the microcode flags.
 * Instructions to put an ALU flag into a register, they can be tested using test reg = 0 etc.
 * Can do addition, subtraction, bitwise operations, bit shifts.
+
+# Assembly Instructions
+* 3 argument instructions (c = a + b), not based on accumulator
+* Register arguments implemented by microcode.
+* Comparison argument can be passed to ALU.
+* Intermediate arguments can be put onto the data bus.
