@@ -34,9 +34,10 @@
 * Register names: IP (Instruction Pointer), SP (Stack Pointer), AR (Address Register), A, B, C, D, E.
 
 # Flags
-* Flag names: SM (Supervisor/User Mode), IE (Interrupts Enabled), ME (Memory management Enabled), CP (Comparison Pass)
+* Flag names: SM (Supervisor/User Mode), IE (Interrupts Enabled), ME (Memory management Enabled), CT (Comparison True)
 * There will be several flags used by the microcode, although only one can be read at any given time.
 * They will be in a control register and the microcode can select a flag ID to be output which will be used as an input to the microcode.  E.G. to check supervisor mode microcode will output the ID of the relevant flag and the update flag signal, and then next clock cycle the supervisor mode flag will be available.
+* The current flag will always be reset to output 0 at the end of a microcode instruction.
 
 # Supervisor and User Mode
 * Some instructions will only be able to run in supervisor mode, they will error in user mode.
@@ -49,3 +50,16 @@
 * There is one interrupt vector per interrupt line, they are addresses in thread 0.
 * There will be 4 interrupt lines, the first one is for software triggered interrupts, the other 3 are for hardware interrupts.
 * When an interrupt is triggered, the CPU will automatically context switch and jump to that address.  The last page will remain mapped from the process that the CPU was running, so if the interrupt was triggered by that process, the page can contain data as arguments for the interrupt, e.g. when running syscalls.
+* If an interrupt has been triggered, then the microcode flag will be set to 1 during the fetch cycle, which will trigger it to switch to an interrupt handler instead of the instruction pointed to by IP.
+
+# Conditional Jumps and Comparisons
+* To jump depending on a calculation a comparison opcode will be implemented.  A comparison is a 3 bit value which shows when the output should be true.  Bit 0 is A < B, bit 1 is A = B and bit 2 is A > B.  (e.g. for greater than or equal to, use 011).
+* Both test reg cmp reg and test reg cmp intermediate will exist
+* If a comparison is executed, the CT flag will be set to its result and "jump comparison" and "jump not comparison" can be used for jumps.
+
+# ALU
+* 2 modes - 16bit and 8 bit.
+* No multiplication/division/modulo support.
+* Has carry and overflow flags separate from the microcode flags.
+* Instructions to put an ALU flag into a register, they can be tested using test reg = 0 etc.
+* Can do addition, subtraction, bitwise operations, bit shifts.
